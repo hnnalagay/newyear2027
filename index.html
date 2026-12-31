@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little prayer for you • 2027</title>
+<meta property="og:title" content="A little prayer for you ✨ 2027">
+<meta property="og:description" content="A sealed letter and three blessings. Tap to open your New Year surprise.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#214568,#080f25 76%) fixed;color:#fff5df;font:20px/1.5 Georgia,serif;display:grid;place-items:center;min-height:100svh;padding:24px 12px;text-align:center}canvas{z-index:2;position:fixed;inset:0;pointer-events:none}main{width:min(100%,430px);perspective:950px;min-width:0}section{overflow-wrap:anywhere;position:relative;padding:40px 23px;border:1px solid #c9a66c;border-radius:8px 24px 24px 8px;background:linear-gradient(95deg,#09152dce,#172e4bef 6%,#101d37ed);box-shadow:0 18px 55px #0006,inset 0 0 0 7px #14243e,inset 0 0 0 8px #e4bc723d;transform-origin:left;animation:turn .65s ease-out}section[hidden]{display:none}@keyframes turn{from{transform:rotateY(75deg);opacity:0}}small,label{font:12px/1.6 system-ui;letter-spacing:2px;text-transform:uppercase;color:#edcc91}h1{font:italic 38px/1.16 Georgia;color:#ffdb98;margin:20px 0}strong{display:block;font:76px Georgia;color:#ffdb98}button,a{display:inline-block;background:linear-gradient(120deg,#ffe9b5,#dcaf65);color:#13223a;border:0;padding:14px 21px;border-radius:28px;cursor:pointer;font:bold 15px system-ui;text-decoration:none;margin:5px}button:disabled{opacity:.42;cursor:default}.mail{display:block;width:205px;height:125px;margin:48px auto 35px;border-radius:5px;background:linear-gradient(32deg,#d4ae70 49%,transparent 50%),linear-gradient(-32deg,#f1d194 49%,#bc9257 50%);position:relative;box-shadow:0 15px 30px #0006}.mail:before{content:'';position:absolute;inset:0;background:#ffebbe;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:.55s}.mail.open:before{transform:perspective(450px) rotateX(165deg)}.mail b{position:relative;background:#852b32;border:3px double #f6c57b;border-radius:50%;padding:9px;color:#ffdb98;font-size:24px}.gift{background:transparent;border:1px solid #ba9254;color:#ffdea1;display:block;width:100%;margin:12px 0}.gift.done{background:#ffdc9020}input,textarea{display:block;width:100%;padding:10px;font:16px system-ui;border-radius:6px;margin:6px 0 14px}#maker{text-align:left;font:16px system-ui}#personal{white-space:pre-line}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<canvas></canvas><main>
+<section><small>January 1 · 2027</small><h1>A little prayer<br>for you</h1><button class="mail" aria-label="Open envelope" onclick="openMail()"><b>✦</b></button>Especially for<h1 class="who"></h1><button onclick="openMail()">Open the letter →</button></section>
+<section hidden><small>01 / 04　✦　A quiet moment</small><h1>Dear <span class="who"></span>,</h1><p>Before the calendar fills up again, I wanted to spend the first few moments of this year thinking of you.</p><p>As I prayed, three wishes came to mind.</p><button onclick="show(2)">Turn the page →</button></section>
+<section hidden><small>02 / 04　✦　Tap each blessing</small><h1>Three prayers</h1>
+<button class="gift">🌿　Good health</button><button class="gift">🌾　Abundance</button><button class="gift">🕊️　Peace</button>
+<p id="prayer" aria-live="polite"></p><button id="next" disabled onclick="show(3)">One more thing →</button></section>
+<section hidden><small>03 / 04　✦　From my heart</small><h1 class="who"></h1><p id="personal"></p><p>When I count the blessings I get to carry into 2027, you’re one of them.</p><button onclick="show(4)">Make a wish ✦</button></section>
+<section hidden><small>04 / 04　✦　Midnight</small><h1>Happy New Year!</h1><strong>2027</strong><h1 class="who"></h1><p>May this be the year the Lord answers a prayer you’ve only ever whispered.</p>With gratitude,<h1 id="signature"></h1><button onclick="location.reload()">↻ Read again</button></section>
+<section hidden id="maker"><small>2027 · Letter maker</small><h1>Write a greeting</h1>
+<label>Nickname<input id="nick" maxlength="48" placeholder="Nong Ben"></label>
+<label>Personal note (optional)<textarea id="note" maxlength="350" rows="3"></textarea></label>
+<label>From<input id="sender" maxlength="48" value="Herbert"></label>
+<p>Anyone with the link can read the note. Leave out sensitive details.</p>
+<a id="preview" target="_blank" rel="noopener">Preview</a><button id="copy">Copy link</button>
+<textarea readonly id="url" aria-label="Greeting link" rows="3"></textarea><p id="status" role="status"></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s),params=new URLSearchParams(location.hash.slice(1)||location.search);
+let page=0;
+window.onhashchange=()=>location.reload();
+function show(i){all('section').forEach((s,j)=>s.hidden=i!==j);page=i;scrollTo(0,0)}
+function openMail(){if(page===0){page=-1;document.querySelector('.mail').classList.add('open');setTimeout(()=>show(1),610)}}
+all('.who').forEach(n=>n.textContent=params.get('name')||'my friend');
+$('personal').textContent=params.get('note')||'I’m grateful for the laughs we’ve shared and the ordinary days you made a little brighter.';
+$('signature').textContent=params.get('from')||'Herbert';
+const prayers=['May the Lord give you good health, restful nights and the strength to enjoy the days you’ve worked so hard for.','May the Lord provide for your family so generously that there’s always room at your table for one more.','May the Lord quiet your worries tonight, even if tomorrow’s answers are still on the way.'];
+all('.gift').forEach((b,i)=>b.onclick=()=>{if(!b.classList.contains('done'))b.append(' ✓');b.classList.add('done');$('prayer').textContent=prayers[i];$('next').disabled=all('.done').length<3});
+function build(){
+let u=new URL(location.href);u.search='';let p=new URLSearchParams();for(let [k,id] of [['name','nick'],['note','note'],['from','sender']]){let v=$(id).value.trim();if(v)p.set(k,v)}
+u.hash=p.toString();$('preview').href=$('url').value=u.href;$('copy').disabled=u.protocol!=='https:';$('status').textContent=$('copy').disabled?'Open the published GitHub Pages address with #make at the end to share.':'';
+}
+if(location.hash==='#make'){show(5);$('maker').oninput=build;build()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);$('status').textContent='Copied. Paste into Messenger.'}catch{$('url').select();$('status').textContent='Select Copy or press Ctrl+C.'}};
+const c=document.querySelector('canvas'),g=c.getContext('2d'),stars=Array.from({length:165},()=>[Math.random(),Math.random(),Math.random()*6]),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sparks=[],last=-1000;
+function frame(t){
+if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}
+g.clearRect(0,0,c.width,c.height);g.fillStyle='#ffda91';
+for(let [x,y,r] of stars){g.globalAlpha=.55+.4*Math.sin(t/800+r);g.fillRect(x*c.width,y*c.height,1+r/4,1+r/4)}
+if(page===4&&t-last>660){last=t;let x=Math.random()*c.width,y=Math.random()*c.height*.65;for(let i=0;i<72;i++){let v=35+Math.random()*125;sparks.push([x,y,v*Math.cos(i),v*Math.sin(i),t])}}
+sparks=sparks.filter(s=>t-s[4]<1500);for(let [x,y,v,w,start] of sparks){let a=(t-start)/1000;g.globalAlpha=1-a/1.5;g.fillRect(x+v*a,y+w*a+50*a*a,3,3)}
+if(!reduce)requestAnimationFrame(frame)}
+frame(0)
+</script></html>
