@@ -1,0 +1,58 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Letters at Midnight • 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at top,#234d70,#0b1932 62%,#040b19) fixed;color:#ffe4aa;text-align:center;font:20px/1.5 Georgia,serif}main{width:min(90vw,400px);padding:25px 0;position:relative;perspective:1100px;overflow-wrap:anywhere}
+i{position:fixed;pointer-events:none;animation:shine 3s infinite alternate}@keyframes shine{from{opacity:.15}to{opacity:.9;text-shadow:0 0 7px gold}}
+small,button,label{font:600 11px/1.6 system-ui;letter-spacing:2px;text-transform:uppercase}h1{font:italic 40px/1.12 Georgia;margin:18px 0}button{cursor:pointer;background:linear-gradient(115deg,#dca85a,#ffedc3,#ecbe74);border:0;border-radius:30px;padding:14px 20px;color:#13223a}
+#mail{display:block;position:relative;width:76%;aspect-ratio:1.6;margin:42px auto 25px;border-radius:6px;background:#bd8c4f;box-shadow:0 20px 34px #0007;perspective:850px}
+#mail:before,#mail:after,.lid,.letter{content:'';position:absolute;inset:0;border-radius:6px}
+.letter{inset:6%;background:#fff6df;border:4px double #b58a46;padding:8%;transition:transform .65s .4s;font:italic 30px Georgia}
+#mail:before{background:linear-gradient(105deg,#ffe7b4,#dfb476);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);z-index:2}
+#mail:after{clip-path:polygon(0 100%,50% 43%,100% 100%);background:linear-gradient(#c29152,#ffedc5);z-index:3}
+.lid{z-index:4;background:linear-gradient(#fff0ce,#d0a158);clip-path:polygon(0 0,100% 0,50% 63%);transform-origin:top;transition:transform .65s,z-index 0s .33s}
+b{position:absolute;z-index:5;left:50%;top:56%;transform:translate(-50%,-50%);font:32px Georgia;color:#ffca82;background:radial-gradient(at 30% 20%,#c85145,#711723 75%);border:5px double #b94c42;border-radius:50%;width:61px;line-height:51px;box-shadow:0 4px 7px #38101866;transition:opacity .2s}
+.open b{opacity:0}.open .lid{transform:rotateX(176deg);z-index:0}.open .letter{transform:translateY(-58%);z-index:1}
+article{background:linear-gradient(93deg,#b69e75,#eee0bf 5%,#fff9e9 20%,#fff4dc 92%,#ead5aa);color:#20334a;padding:34px 26px;min-height:min(560px,73svh);display:flex;flex-direction:column;justify-content:space-between;border-radius:2px 13px 13px 2px;outline:3px double #bd9959;outline-offset:-13px;box-shadow:0 3px #c4ac80,0 5px #fff1cb,0 0 0 9px #623822,0 18px 40px #0008;transform-origin:left;margin:22px auto 30px;width:96%}
+article small,footer{color:#815727}p{white-space:pre-line}footer{font-style:italic}
+input,textarea{display:block;width:100%;padding:12px;border-radius:7px;border:0;font:16px system-ui;margin:6px 0 18px}#maker{font:15px system-ui}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id="sky"></div><main>
+<div id="cover"><small>✦　1 January 2027　✦</small><h1>A little prayer<br>for you</h1>
+<button id="mail" aria-label="Open envelope"><span class="letter">2027</span><span class="lid"></span><b>✦</b></button>
+<small>Especially for</small><h1 id="recipient"></h1><button id="start">Break the seal　→</button></div>
+<div hidden id="reader"><small>Letters at midnight</small><article id="page"><small id="number"></small><div><h1 id="heading"></h1>✧<p id="words"></p></div><footer id="foot"></footer></article><button id="next">Turn the page →</button></div>
+<div hidden id="maker"><h1>Write a letter</h1><label>Nickname<input id="nick" maxlength="48"></label><label>Note<textarea id="note" rows="5" maxlength="350"></textarea></label><label>From<input id="sender" value="Herbert" maxlength="48"></label><button id="view">Preview</button> <button id="copy">Copy link</button><p id="status"></p><textarea aria-label="Preview address" readonly id="address"></textarea></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(let j=0;j<90;j++){let s=document.createElement('i');s.textContent=j%7?'·':'✦';s.style.cssText='left:'+Math.random()*98+'%;top:'+Math.random()*98+'%;font-size:'+(6+Math.random()*14)+'px;animation-delay:-'+Math.random()*4+'s';$('sky').append(s)}
+const params=new URLSearchParams(location.hash.slice(1)||location.search),who=params.get('name')||'my friend',from=params.get('from')||'Herbert';
+$('recipient').textContent=who;
+const pages=[
+['Dear '+who+',','Before the year fills up with plans and deadlines, I wanted to set aside a quiet moment to pray for you.'],
+['Good health','May the Lord give you restful nights, strength for the work you love, and plenty of mornings when you wake up eager for the day.'],
+['Abundance','May the Lord provide for you and your family so generously that there’s always room at your table for one more.'],
+['Peace','On the days when answers seem far away, may you feel God beside you, even in the waiting.'],
+['One more thing…',params.get('note')||'I’m grateful for the times we’ve laughed together. I hope we get many more of those ordinary, wonderful moments this year.'],
+['Happy New Year, '+who+'!','May 2027 be the year the Lord answers a prayer you’ve only ever whispered.']
+];
+let index=0,busy=false,timer,typing=false;
+function finish(){clearTimeout(timer);typing=false;$('words').textContent=pages[index][1];$('next').textContent=index===5?'Read again ↻':'Turn the page →'}
+function display(){
+$('number').textContent='✦　 0'+(index+1)+' / 06　 ✦';$('heading').textContent=pages[index][0];$('foot').textContent=index===5?'With gratitude, '+from:'❧';
+const words=pages[index][1].split(/(\s+)/);let k=0;typing=true;$('next').textContent='Show full page';$('words').textContent='';
+function write(){if(k>=words.length||reduce)return finish();let w=words[k++];$('words').textContent+=w+(words[k++]||'');timer=setTimeout(write,/[.,!?]$/.test(w)?390:155)}
+write()
+}
+$('mail').onclick=$('start').onclick=()=>{if(busy)return;busy=true;$('mail').classList.add('open');setTimeout(()=>{$('cover').hidden=true;$('reader').hidden=false;display();busy=false},reduce?0:1200)};
+$('next').onclick=async()=>{
+if(busy)return;if(typing)return finish();if(index===5)return location.reload();busy=true;
+const turn=(a,b)=>$('page').animate([{transform:'rotateY('+a+'deg)'},{transform:'rotateY('+b+'deg)'}],{duration:330,easing:'ease-in-out'}).finished;
+if(!reduce)await turn(0,-89);index++;display();if(!reduce)await turn(89,0);busy=false;scrollTo(0,0)
+};
+function build(){let u=new URL(location.href);u.search='';u.hash=new URLSearchParams({name:$('nick').value.trim(),note:$('note').value.trim(),from:$('sender').value.trim()});$('address').value=u.href;$('copy').disabled=u.protocol!=='https:';$('status').textContent=$('copy').disabled?'Local preview only. Publish v2.html before sharing.':'Anyone with the link can read this note.'}
+if(location.hash==='#make'){$('cover').hidden=true;$('maker').hidden=false;$('maker').oninput=build;build()}
+$('view').onclick=()=>window.open($('address').value,'_blank','noopener');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('address').value);$('status').textContent='Copied.'}catch{$('address').select();$('status').textContent='Press Ctrl+C to copy.'}};
+window.onhashchange=()=>location.reload()
+</script></html>
